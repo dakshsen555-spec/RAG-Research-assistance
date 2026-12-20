@@ -33,8 +33,8 @@ function renderInlineText(
           onClick={() => onSelectCitation(num)}
           className={
             isActive
-              ? "mx-0.5 inline-flex items-center rounded border border-[#d4af37] bg-[#d4af37] px-1.5 py-0.5 text-xs font-semibold text-black"
-              : "mx-0.5 inline-flex items-center rounded border border-[#d4af37]/50 bg-[#1a1608] px-1.5 py-0.5 text-xs font-semibold text-[#d4af37] hover:bg-[#d4af37]/20"
+              ? "mx-0.5 inline-flex items-center rounded border border-[#ffa116] bg-[#ffa116] px-1.5 py-0.5 text-xs font-semibold text-[#1a1a1a]"
+              : "mx-0.5 inline-flex items-center rounded border border-[#ffa116]/50 bg-[#2b2314] px-1.5 py-0.5 text-xs font-semibold text-[#ffa116] hover:bg-[#ffa116]/20"
           }
         >
           [{num}]
@@ -44,7 +44,7 @@ function renderInlineText(
     const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
     if (boldMatch) {
       return (
-        <strong key={i} className="font-semibold text-[#f5e6b3]">
+        <strong key={i} className="font-semibold text-[#f3f4f6]">
           {boldMatch[1]}
         </strong>
       );
@@ -62,7 +62,7 @@ export default function ReportView({
   const lines = markdown.split("\n");
 
   return (
-    <div className="space-y-3 text-sm leading-relaxed text-[#ded8c8]">
+    <div className="space-y-3 text-sm leading-relaxed text-[#d1d5db]">
       {lines.map((rawLine, idx) => {
         const line = rawLine.trim();
         if (!line) {
@@ -72,7 +72,7 @@ export default function ReportView({
           return (
             <h1
               key={idx}
-              className="border-b border-[#d4af37]/40 pb-2 text-lg font-bold text-[#d4af37]"
+              className="border-b border-[#363636] pb-2 text-lg font-bold text-[#f3f4f6]"
             >
               {line.slice(2)}
             </h1>
@@ -82,7 +82,7 @@ export default function ReportView({
           return (
             <h2
               key={idx}
-              className="border-b border-[#d4af37]/25 pb-1.5 text-base font-semibold text-[#d4af37]"
+              className="border-b border-[#363636] pb-1.5 text-base font-semibold text-[#60a5fa]"
             >
               {line.slice(3)}
             </h2>
@@ -90,7 +90,7 @@ export default function ReportView({
         }
         if (line.startsWith("### ")) {
           return (
-            <h3 key={idx} className="pt-2 text-sm font-semibold text-[#f0d882]">
+            <h3 key={idx} className="pt-2 text-sm font-semibold text-[#ffa116]">
               {line.slice(4)}
             </h3>
           );
@@ -98,7 +98,7 @@ export default function ReportView({
         if (line.startsWith("- ") || line.startsWith("* ")) {
           return (
             <div key={idx} className="flex gap-2 pl-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4af37]" />
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2f80ed]" />
               <div>
                 {renderInlineText(line.slice(2), citations, activeCitationIndex, onSelectCitation)}
               </div>

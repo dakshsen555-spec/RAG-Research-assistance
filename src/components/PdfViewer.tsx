@@ -26,11 +26,11 @@ export default function PdfViewer({
   const isPdf = activeDoc?.file_name.toLowerCase().endsWith(".pdf");
 
   return (
-    <div className="flex h-full flex-col bg-[#0c0c0c]">
-      <div className="flex items-center justify-between border-b border-[#2a2414] px-4 py-3">
+    <div className="flex h-full flex-col bg-[#1a1a1a]">
+      <div className="flex items-center justify-between border-b border-[#363636] bg-[#262626] px-4 py-3">
         <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-[#d4af37]" />
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#d4af37]">
+          <FileText className="h-4 w-4 text-[#2f80ed]" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#f3f4f6]">
             Synchronized PDF Viewer
           </span>
         </div>
@@ -40,18 +40,18 @@ export default function PdfViewer({
               type="button"
               disabled={page <= 1}
               onClick={() => onChangePage(Math.max(1, page - 1))}
-              className="rounded border border-[#2e2715] bg-[#141414] p-1 text-[#d4af37] disabled:opacity-35"
+              className="rounded border border-[#363636] bg-[#303030] p-1 text-[#60a5fa] hover:border-[#2f80ed] disabled:opacity-35"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="px-1.5 text-xs text-[#c7bfa8]">
+            <span className="px-1.5 text-xs text-[#d1d5db]">
               Page {page} / {maxPages}
             </span>
             <button
               type="button"
               disabled={page >= maxPages}
               onClick={() => onChangePage(Math.min(maxPages, page + 1))}
-              className="rounded border border-[#2e2715] bg-[#141414] p-1 text-[#d4af37] disabled:opacity-35"
+              className="rounded border border-[#363636] bg-[#303030] p-1 text-[#60a5fa] hover:border-[#2f80ed] disabled:opacity-35"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
@@ -59,7 +59,7 @@ export default function PdfViewer({
               href={getDocumentFileUrl(activeDoc.id, page)}
               target="_blank"
               rel="noreferrer"
-              className="ml-1 rounded border border-[#2e2715] bg-[#141414] p-1 text-[#d4af37] hover:border-[#d4af37]"
+              className="ml-1 rounded border border-[#363636] bg-[#303030] p-1 text-[#60a5fa] hover:border-[#2f80ed]"
               title="Open file in new tab"
             >
               <ExternalLink className="h-3.5 w-3.5" />
@@ -69,11 +69,11 @@ export default function PdfViewer({
       </div>
 
       {documents.length > 0 && (
-        <div className="border-b border-[#221d10] bg-[#101010] px-4 py-2">
+        <div className="border-b border-[#363636] bg-[#202020] px-4 py-2">
           <select
             value={selectedDocId || ""}
             onChange={(e) => onSelectDoc(e.target.value)}
-            className="w-full rounded border border-[#2e2715] bg-[#0a0a0a] px-2.5 py-1.5 text-xs text-[#ece8dc] focus:border-[#d4af37] focus:outline-none"
+            className="w-full rounded border border-[#363636] bg-[#303030] px-2.5 py-1.5 text-xs text-[#f3f4f6] focus:border-[#2f80ed] focus:outline-none"
           >
             <option value="" disabled>
               Select a document
@@ -88,21 +88,21 @@ export default function PdfViewer({
       )}
 
       {activeCitation && (
-        <div className="border-b border-[#d4af37]/30 bg-[#171307] px-4 py-2.5">
+        <div className="border-b border-[#ffa116]/40 bg-[#2b2314] px-4 py-2.5">
           <div className="mb-1 flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#d4af37]">
+            <span className="font-semibold text-[#ffa116]">
               Citation [{activeCitation.index}]{" "}
               {activeCitation.kind === "pdf"
                 ? `Page ${activeCitation.page_number}`
                 : "Web Source"}
             </span>
             {activeCitation.similarity !== null && (
-              <span className="text-[#a89b72]">
+              <span className="font-medium text-[#00b8a3]">
                 Score: {(activeCitation.similarity * 100).toFixed(1)}%
               </span>
             )}
           </div>
-          <p className="max-h-24 overflow-y-auto text-xs leading-relaxed text-[#e6dec6]">
+          <p className="max-h-24 overflow-y-auto text-xs leading-relaxed text-[#f3f4f6]">
             {activeCitation.excerpt}
           </p>
           {activeCitation.url && (
@@ -110,7 +110,7 @@ export default function PdfViewer({
               href={activeCitation.url}
               target="_blank"
               rel="noreferrer"
-              className="mt-1 inline-flex items-center gap-1 text-xs text-[#d4af37] underline"
+              className="mt-1 inline-flex items-center gap-1 text-xs text-[#60a5fa] underline"
             >
               Open Web Source <ExternalLink className="h-3 w-3" />
             </a>
@@ -118,7 +118,7 @@ export default function PdfViewer({
         </div>
       )}
 
-      <div className="flex-1 overflow-hidden bg-[#090909]">
+      <div className="flex-1 overflow-hidden bg-[#1a1a1a]">
         {activeDoc ? (
           isPdf ? (
             <iframe
@@ -131,13 +131,13 @@ export default function PdfViewer({
             <iframe
               key={activeDoc.id}
               src={getDocumentFileUrl(activeDoc.id)}
-              className="h-full w-full border-0 bg-[#111111]"
+              className="h-full w-full border-0 bg-[#262626]"
               title={activeDoc.file_name}
             />
           )
         ) : (
-          <div className="flex h-full flex-col items-center justify-center p-6 text-center text-xs text-[#7d7663]">
-            <FileText className="mb-2 h-8 w-8 text-[#42391d]" />
+          <div className="flex h-full flex-col items-center justify-center p-6 text-center text-xs text-[#9ca3af]">
+            <FileText className="mb-2 h-8 w-8 text-[#363636]" />
             <p>Upload a PDF or click any citation badge to inspect the source page.</p>
           </div>
         )}

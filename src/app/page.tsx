@@ -211,19 +211,19 @@ export default function Home() {
     currentReport?.citations.find((c) => c.index === activeCitationIndex) || null;
 
   return (
-    <div className="flex h-screen flex-col bg-[#080808] text-[#ece8dc]">
-      <header className="flex items-center justify-between border-b border-[#2a2414] bg-[#0c0c0c] px-5 py-3">
+    <div className="flex h-screen flex-col bg-[#1a1a1a] text-[#f3f4f6]">
+      <header className="flex items-center justify-between border-b border-[#363636] bg-[#262626] px-5 py-3">
         <div className="flex items-baseline gap-3">
-          <h1 className="text-base font-bold tracking-tight text-[#d4af37]">
-            RetrievalResearchCopilot
+          <h1 className="text-base font-bold tracking-tight text-[#f3f4f6]">
+            Retrieval<span className="text-[#ffa116]">Research</span>Copilot
           </h1>
-          <span className="text-xs text-[#9c9276]">
+          <span className="text-xs text-[#9ca3af]">
             RAG Agentic Research Workspace
           </span>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden rounded border border-[#2e2715] bg-[#141414] px-2.5 py-1 text-xs text-[#b5aa8c] md:inline-block">
+          <span className="hidden rounded border border-[#363636] bg-[#303030] px-2.5 py-1 text-xs text-[#00b8a3] md:inline-block">
             {health
               ? `${health.storage_mode} · ${health.embedding_dim}d · ${health.chunk_size}c`
               : "Connecting..."}
@@ -232,7 +232,7 @@ export default function Home() {
             type="button"
             disabled={!currentReport}
             onClick={handleExportReport}
-            className="inline-flex items-center gap-1.5 rounded border border-[#d4af37]/60 bg-[#181408] px-3 py-1.5 text-xs font-medium text-[#d4af37] hover:bg-[#d4af37] hover:text-black disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded border border-[#ffa116]/60 bg-[#2b2314] px-3 py-1.5 text-xs font-medium text-[#ffa116] hover:bg-[#ffa116] hover:text-[#1a1a1a] disabled:opacity-40"
           >
             <Printer className="h-3.5 w-3.5" />
             Print PDF
@@ -247,13 +247,13 @@ export default function Home() {
       )}
 
       <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
-        <aside className="flex flex-col border-b border-[#2a2414] bg-[#0a0a0a] lg:col-span-3 lg:border-b-0 lg:border-r">
-          <div className="border-b border-[#221d10] p-4">
+        <aside className="flex flex-col border-b border-[#363636] bg-[#202020] lg:col-span-3 lg:border-b-0 lg:border-r">
+          <div className="border-b border-[#363636] p-4">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#d4af37]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#60a5fa]">
                 Documents
               </span>
-              <span className="text-xs text-[#8f856b]">{documents.length} files</span>
+              <span className="text-xs text-[#9ca3af]">{documents.length} files</span>
             </div>
             <input
               ref={fileInputRef}
@@ -266,7 +266,7 @@ export default function Home() {
               type="button"
               disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="flex w-full items-center justify-center gap-2 rounded border border-[#d4af37] bg-[#d4af37] px-3 py-2 text-xs font-semibold text-black hover:bg-[#e0be4c] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded border border-[#2f80ed] bg-[#2f80ed] px-3 py-2 text-xs font-semibold text-white hover:bg-[#3b82f6] disabled:opacity-50"
             >
               {uploading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -279,7 +279,7 @@ export default function Home() {
 
           <div className="flex-1 space-y-2 overflow-y-auto p-3">
             {documents.length === 0 ? (
-              <p className="p-2 text-xs text-[#7d7663]">
+              <p className="p-2 text-xs text-[#9ca3af]">
                 No documents uploaded yet. Upload a PDF to index 800-char chunks with 3072-dim embeddings.
               </p>
             ) : (
@@ -291,8 +291,8 @@ export default function Home() {
                     key={doc.id}
                     className={
                       isViewing
-                        ? "rounded border border-[#d4af37]/70 bg-[#171308] p-2.5"
-                        : "rounded border border-[#241f12] bg-[#111111] p-2.5"
+                        ? "rounded border border-[#2f80ed]/80 bg-[#262d38] p-2.5"
+                        : "rounded border border-[#363636] bg-[#262626] p-2.5 hover:border-[#4b5563]"
                     }
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -301,7 +301,7 @@ export default function Home() {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleDocSelection(doc.id)}
-                          className="mt-0.5 accent-[#d4af37]"
+                          className="mt-0.5 accent-[#2f80ed]"
                         />
                         <button
                           type="button"
@@ -309,7 +309,7 @@ export default function Home() {
                             setViewerDocId(doc.id);
                             setViewerPage(1);
                           }}
-                          className="text-left text-xs font-medium text-[#ece8dc] hover:text-[#d4af37]"
+                          className="text-left text-xs font-medium text-[#f3f4f6] hover:text-[#60a5fa]"
                         >
                           {doc.file_name}
                         </button>
@@ -317,13 +317,13 @@ export default function Home() {
                       <button
                         type="button"
                         onClick={() => handleDeleteDoc(doc.id)}
-                        className="text-[#7d7663] hover:text-red-400"
+                        className="text-[#9ca3af] hover:text-[#ff375f]"
                         title="Delete document"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <div className="mt-1.5 flex items-center gap-3 pl-5 text-[11px] text-[#8f856b]">
+                    <div className="mt-1.5 flex items-center gap-3 pl-5 text-[11px] text-[#9ca3af]">
                       <span>{doc.page_count} pages</span>
                       <span>{doc.chunk_count} chunks</span>
                     </div>
@@ -334,8 +334,8 @@ export default function Home() {
           </div>
 
           {reports.length > 0 && (
-            <div className="border-t border-[#221d10] p-3">
-              <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#9c9276]">
+            <div className="border-t border-[#363636] p-3">
+              <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#9ca3af]">
                 Recent Reports
               </div>
               <div className="max-h-36 space-y-1 overflow-y-auto">
@@ -349,8 +349,8 @@ export default function Home() {
                     }}
                     className={
                       currentReport?.id === rep.id
-                        ? "block w-full truncate rounded border border-[#d4af37]/50 bg-[#171308] px-2 py-1.5 text-left text-xs text-[#d4af37]"
-                        : "block w-full truncate rounded px-2 py-1.5 text-left text-xs text-[#b5aa8c] hover:bg-[#141414]"
+                        ? "block w-full truncate rounded border border-[#2f80ed]/60 bg-[#262d38] px-2 py-1.5 text-left text-xs text-[#60a5fa]"
+                        : "block w-full truncate rounded px-2 py-1.5 text-left text-xs text-[#d1d5db] hover:bg-[#303030]"
                     }
                   >
                     {rep.query}
@@ -361,20 +361,20 @@ export default function Home() {
           )}
         </aside>
 
-        <main className="flex min-h-0 flex-col border-b border-[#2a2414] bg-[#080808] lg:col-span-5 lg:border-b-0 lg:border-r">
-          <form onSubmit={handleRunResearch} className="border-b border-[#221d10] p-4">
+        <main className="flex min-h-0 flex-col border-b border-[#363636] bg-[#1a1a1a] lg:col-span-5 lg:border-b-0 lg:border-r">
+          <form onSubmit={handleRunResearch} className="border-b border-[#363636] bg-[#202020] p-4">
             <div className="flex gap-2">
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Ask a research question across your PDFs or the web..."
-                className="flex-1 rounded border border-[#2e2715] bg-[#111111] px-3 py-2 text-sm text-[#ece8dc] placeholder-[#6b6350] focus:border-[#d4af37] focus:outline-none"
+                className="flex-1 rounded border border-[#363636] bg-[#303030] px-3 py-2 text-sm text-[#f3f4f6] placeholder-[#9ca3af] focus:border-[#2f80ed] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={researching || !query.trim()}
-                className="inline-flex items-center gap-1.5 rounded border border-[#d4af37] bg-[#d4af37] px-4 py-2 text-xs font-semibold text-black hover:bg-[#e0be4c] disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded border border-[#2f80ed] bg-[#2f80ed] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3b82f6] disabled:opacity-45"
               >
                 {researching ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -384,15 +384,15 @@ export default function Home() {
                 {researching ? "Running..." : "Research"}
               </button>
             </div>
-            <div className="mt-2.5 flex items-center justify-between text-xs text-[#9c9276]">
+            <div className="mt-2.5 flex items-center justify-between text-xs text-[#9ca3af]">
               <label className="flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
                   checked={useWebFallback}
                   onChange={(e) => setUseWebFallback(e.target.checked)}
-                  className="accent-[#d4af37]"
+                  className="accent-[#2f80ed]"
                 />
-                <Globe className="h-3.5 w-3.5 text-[#d4af37]" />
+                <Globe className="h-3.5 w-3.5 text-[#ffa116]" />
                 <span>Tavily + web-scraping fallback</span>
               </label>
               <span>
@@ -404,15 +404,15 @@ export default function Home() {
           </form>
 
           {currentReport?.agent_trace && currentReport.agent_trace.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-b border-[#221d10] bg-[#0d0d0d] px-4 py-2.5">
+            <div className="flex flex-wrap gap-2 border-b border-[#363636] bg-[#262626] px-4 py-2.5">
               {currentReport.agent_trace.map((step, idx) => (
                 <div
                   key={idx}
-                  className="inline-flex items-center gap-1.5 rounded border border-[#2e2715] bg-[#141414] px-2 py-1 text-[11px] text-[#c7bfa8]"
+                  className="inline-flex items-center gap-1.5 rounded border border-[#363636] bg-[#303030] px-2 py-1 text-[11px] text-[#d1d5db]"
                   title={step.detail}
                 >
-                  <CheckCircle2 className="h-3 w-3 text-[#d4af37]" />
-                  <span className="font-medium text-[#f0d882]">{step.step}</span>
+                  <CheckCircle2 className="h-3 w-3 text-[#00b8a3]" />
+                  <span className="font-medium text-[#f3f4f6]">{step.step}</span>
                 </div>
               ))}
             </div>
@@ -429,8 +429,8 @@ export default function Home() {
                 />
 
                 {currentReport.citations.length > 0 && (
-                  <div className="border-t border-[#2a2414] pt-4">
-                    <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#d4af37]">
+                  <div className="border-t border-[#363636] pt-4">
+                    <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#ffa116]">
                       Citations ({currentReport.citations.length})
                     </h3>
                     <div className="space-y-2">
@@ -443,19 +443,19 @@ export default function Home() {
                             onClick={() => handleSelectCitation(c.index)}
                             className={
                               isActive
-                                ? "block w-full rounded border border-[#d4af37] bg-[#171307] p-2.5 text-left"
-                                : "block w-full rounded border border-[#241f12] bg-[#101010] p-2.5 text-left hover:border-[#d4af37]/50"
+                                ? "block w-full rounded border border-[#ffa116] bg-[#2b2314] p-2.5 text-left"
+                                : "block w-full rounded border border-[#363636] bg-[#262626] p-2.5 text-left hover:border-[#ffa116]/60"
                             }
                           >
                             <div className="flex items-center justify-between text-xs">
-                              <span className="font-semibold text-[#d4af37]">
+                              <span className="font-semibold text-[#ffa116]">
                                 [{c.index}] {c.document_title}
                               </span>
-                              <span className="text-[11px] text-[#8f856b]">
+                              <span className="text-[11px] text-[#9ca3af]">
                                 {c.kind === "pdf" ? `Page ${c.page_number}` : "Web"}
                               </span>
                             </div>
-                            <p className="mt-1 line-clamp-2 text-xs text-[#b5aa8c]">
+                            <p className="mt-1 line-clamp-2 text-xs text-[#d1d5db]">
                               {c.excerpt}
                             </p>
                           </button>
@@ -466,8 +466,8 @@ export default function Home() {
                 )}
               </div>
             ) : (
-              <div className="flex h-full flex-col items-center justify-center text-center text-xs text-[#7d7663]">
-                <p className="mb-1 text-sm font-medium text-[#d4af37]">
+              <div className="flex h-full flex-col items-center justify-center text-center text-xs text-[#9ca3af]">
+                <p className="mb-1 text-sm font-medium text-[#60a5fa]">
                   Autonomous LangGraph Research Agent
                 </p>
                 <p className="max-w-sm">
